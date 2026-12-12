@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e-Formula Car Body | Anthony Chan</title>
+<meta name="description" content="Case study: designing, simulating, wind tunnel testing and track testing an aerodynamic body for a miniature e-Formula race car in Penn State ME 340.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="name" href="../">Anthony Chan</a>
+  <a href="../#projects">Projects</a>
+  <a href="../#about">About</a>
+  <a href="../#contact">Contact</a>
+</div></nav>
+
+<header class="band blueprint dark">
+<svg class="deco deco-wide" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1.2" font-family="Inter,sans-serif" font-size="11">
+    <path d="M0 0v14M12 0v6M24 0v6M36 0v6M48 0v6M60 0v14M72 0v6M84 0v6M96 0v6M108 0v6M120 0v14M132 0v6M144 0v6M156 0v6M168 0v6M180 0v14M192 0v6M204 0v6M216 0v6M228 0v6M240 0v14M252 0v6M264 0v6M276 0v6M288 0v6M300 0v14M312 0v6M324 0v6M336 0v6M348 0v6M360 0v14M372 0v6M384 0v6M396 0v6M408 0v6M420 0v14M432 0v6M444 0v6M456 0v6M468 0v6M480 0v14M492 0v6M504 0v6M516 0v6M528 0v6M540 0v14M552 0v6M564 0v6M576 0v6M588 0v6M600 0v14M612 0v6M624 0v6M636 0v6M648 0v6M660 0v14M672 0v6M684 0v6M696 0v6M708 0v6M720 0v14M732 0v6M744 0v6M756 0v6M768 0v6M780 0v14M792 0v6M804 0v6M816 0v6M828 0v6M840 0v14M852 0v6M864 0v6M876 0v6M888 0v6M900 0v14M912 0v6M924 0v6M936 0v6M948 0v6M960 0v14M972 0v6M984 0v6M996 0v6M1008 0v6M1020 0v14M1032 0v6M1044 0v6M1056 0v6M1068 0v6M1080 0v14M1092 0v6M1104 0v6M1116 0v6M1128 0v6M1140 0v14M1152 0v6M1164 0v6M1176 0v6M1188 0v6M1200 0v14"/><g class="lab" stroke="none" fill="currentColor"><text x="3" y="26">0</text><text x="123" y="26">10</text><text x="243" y="26">20</text><text x="363" y="26">30</text><text x="483" y="26">40</text><text x="603" y="26">50</text><text x="723" y="26">60</text><text x="843" y="26">70</text><text x="963" y="26">80</text><text x="1083" y="26">90</text><text x="1203" y="26">100</text></g>
+    <path d="M0 0h14M0 12h6M0 24h6M0 36h6M0 48h6M0 60h14M0 72h6M0 84h6M0 96h6M0 108h6M0 120h14M0 132h6M0 144h6M0 156h6M0 168h6M0 180h14M0 192h6M0 204h6M0 216h6M0 228h6M0 240h14M0 252h6M0 264h6M0 276h6M0 288h6M0 300h14M0 312h6M0 324h6M0 336h6M0 348h6M0 360h14M0 372h6M0 384h6M0 396h6M0 408h6M0 420h14M0 432h6M0 444h6M0 456h6M0 468h6M0 480h14M0 492h6M0 504h6M0 516h6M0 528h6M0 540h14M0 552h6M0 564h6M0 576h6M0 588h6M0 600h14M0 612h6M0 624h6M0 636h6"/><g class="lab" stroke="none" fill="currentColor"><text x="18" y="4">0</text><text x="18" y="124">10</text><text x="18" y="244">20</text><text x="18" y="364">30</text><text x="18" y="484">40</text><text x="18" y="604">50</text></g>
+    <path d="M-20 430 C 260 380, 420 470, 700 420 S 1050 330, 1240 370"/>
+    <path d="M-20 470 C 250 425, 430 510, 710 460 S 1060 375, 1240 410" opacity=".7"/>
+    <path d="M-20 510 C 240 470, 440 550, 720 500 S 1070 420, 1240 450" opacity=".45"/>
+    <path d="M-20 550 C 230 515, 450 590, 730 540 S 1080 465, 1240 490" opacity=".3"/>
+    <g transform="translate(1060 500)">
+      <path d="M84.0,0.0 L99.9,5.4 L98.5,17.0 L81.9,18.7 L75.7,36.4 L87.6,48.2 L81.4,58.0 L65.7,52.4 L52.4,65.7 L58.0,81.4 L48.2,87.6 L36.4,75.7 L18.7,81.9 L17.0,98.5 L5.4,99.9 L0.0,84.0 L-18.7,81.9 L-27.5,96.2 L-38.5,92.3 L-36.4,75.7 L-52.4,65.7 L-66.5,74.7 L-74.7,66.5 L-65.7,52.4 L-75.7,36.4 L-92.3,38.5 L-96.2,27.5 L-81.9,18.7 L-84.0,0.0 L-99.9,-5.4 L-98.5,-17.0 L-81.9,-18.7 L-75.7,-36.4 L-87.6,-48.2 L-81.4,-58.0 L-65.7,-52.4 L-52.4,-65.7 L-58.0,-81.4 L-48.2,-87.6 L-36.4,-75.7 L-18.7,-81.9 L-17.0,-98.5 L-5.4,-99.9 L-0.0,-84.0 L18.7,-81.9 L27.5,-96.2 L38.5,-92.3 L36.4,-75.7 L52.4,-65.7 L66.5,-74.7 L74.7,-66.5 L65.7,-52.4 L75.7,-36.4 L92.3,-38.5 L96.2,-27.5 L81.9,-18.7Z"/><circle r="62"/><circle r="22"/><circle cx="42.0" cy="0.0" r="6"/><circle cx="21.0" cy="36.4" r="6"/><circle cx="-21.0" cy="36.4" r="6"/><circle cx="-42.0" cy="0.0" r="6"/><circle cx="-21.0" cy="-36.4" r="6"/><circle cx="21.0" cy="-36.4" r="6"/>
+      <path d="M-130 0H130M0-130V130" stroke-dasharray="10 5 2 5"/>
+    </g>
+    <g transform="translate(905 585) rotate(13)"><path d="M49.0,0.0 L59.8,4.5 L58.3,14.2 L46.6,15.1 L39.6,28.8 L45.7,38.8 L38.8,45.7 L28.8,39.6 L15.1,46.6 L14.2,58.3 L4.5,59.8 L0.0,49.0 L-15.1,46.6 L-22.8,55.5 L-31.5,51.1 L-28.8,39.6 L-39.6,28.8 L-51.1,31.5 L-55.5,22.8 L-46.6,15.1 L-49.0,0.0 L-59.8,-4.5 L-58.3,-14.2 L-46.6,-15.1 L-39.6,-28.8 L-45.7,-38.8 L-38.8,-45.7 L-28.8,-39.6 L-15.1,-46.6 L-14.2,-58.3 L-4.5,-59.8 L-0.0,-49.0 L15.1,-46.6 L22.8,-55.5 L31.5,-51.1 L28.8,-39.6 L39.6,-28.8 L51.1,-31.5 L55.5,-22.8 L46.6,-15.1Z"/><circle r="30"/><circle r="10"/></g>
+    <g transform="translate(1150 330) rotate(5)"><path d="M49.0,0.0 L59.8,4.5 L58.3,14.2 L46.6,15.1 L39.6,28.8 L45.7,38.8 L38.8,45.7 L28.8,39.6 L15.1,46.6 L14.2,58.3 L4.5,59.8 L0.0,49.0 L-15.1,46.6 L-22.8,55.5 L-31.5,51.1 L-28.8,39.6 L-39.6,28.8 L-51.1,31.5 L-55.5,22.8 L-46.6,15.1 L-49.0,0.0 L-59.8,-4.5 L-58.3,-14.2 L-46.6,-15.1 L-39.6,-28.8 L-45.7,-38.8 L-38.8,-45.7 L-28.8,-39.6 L-15.1,-46.6 L-14.2,-58.3 L-4.5,-59.8 L-0.0,-49.0 L15.1,-46.6 L22.8,-55.5 L31.5,-51.1 L28.8,-39.6 L39.6,-28.8 L51.1,-31.5 L55.5,-22.8 L46.6,-15.1Z"/><circle r="22"/></g>
+    <g transform="translate(130 120)">
+      <circle r="46"/><circle r="30"/><circle cx="38.0" cy="0.0" r="3"/><circle cx="26.9" cy="26.9" r="3"/><circle cx="0.0" cy="38.0" r="3"/><circle cx="-26.9" cy="26.9" r="3"/><circle cx="-38.0" cy="0.0" r="3"/><circle cx="-26.9" cy="-26.9" r="3"/><circle cx="-0.0" cy="-38.0" r="3"/><circle cx="26.9" cy="-26.9" r="3"/>
+      <path d="M-75 0H75M0-75V75" stroke-dasharray="10 5 2 5"/>
+      <path d="M32 -32L80 -80H150"/><text x="84" y="-86" stroke="none" fill="currentColor">&#8960;92 BOLT CIRCLE</text>
+    </g>
+    <g transform="translate(470 596)">
+      <path d="M0 0V24M260 0V24M0 12H260"/>
+      <path d="M0 12l10-4v8zM260 12l-10-4v8z" fill="currentColor"/>
+      <text x="130" y="-4" stroke="none" fill="currentColor" font-size="15" text-anchor="middle">134.5</text>
+    </g>
+    <g transform="translate(560 70)" stroke-width="1.4">
+      <path d="M0 120H90M20 120V104H70V120"/>
+      <path d="M45 104L80 40L150 60L185 30"/>
+      <circle cx="45" cy="104" r="9"/><circle cx="80" cy="40" r="9"/><circle cx="150" cy="60" r="8"/>
+      <path d="M185 30l14-10M185 30l16 4"/>
+      <path d="M45 104A40 40 0 0 1 62 70" stroke-dasharray="3 4"/>
+      <text x="70" y="96" stroke="none" fill="currentColor">θ1</text>
+    </g>
+    <g transform="translate(820 92)">
+      <rect width="300" height="48"/><path d="M0 24H300M190 0V48"/>
+      <g stroke="none" fill="currentColor"><text x="8" y="16">ANTHONY CHAN</text><text x="8" y="40">MECHANICAL ENGINEERING</text><text x="198" y="16">SCALE 1:1</text><text x="198" y="40">REV A</text></g>
+    </g>
+  </g>
+  </g>
+  <g class="accent" fill="none" stroke-width="1.6">
+    <path d="M-20 450 C 255 402, 425 490, 705 440 S 1055 352, 1240 390"/>
+    <circle cx="1060" cy="500" r="5" fill="currentColor"/>
+  </g>
+</svg>
+<svg class="deco deco-narrow" viewBox="0 0 400 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1.2" font-family="Inter,sans-serif" font-size="10">
+    <path d="M0 0v14M12 0v6M24 0v6M36 0v6M48 0v6M60 0v14M72 0v6M84 0v6M96 0v6M108 0v6M120 0v14M132 0v6M144 0v6M156 0v6M168 0v6M180 0v14M192 0v6M204 0v6M216 0v6M228 0v6M240 0v14M252 0v6M264 0v6M276 0v6M288 0v6M300 0v14M312 0v6M324 0v6M336 0v6M348 0v6M360 0v14M372 0v6M384 0v6M396 0v6"/><g class="lab" stroke="none" fill="currentColor"><text x="3" y="26">0</text><text x="123" y="26">10</text><text x="243" y="26">20</text><text x="363" y="26">30</text></g>
+    <g transform="translate(350 70)"><circle r="34"/><circle r="20"/><path d="M-50 0H50M0-50V50" stroke-dasharray="8 4 2 4"/></g>
+    <path d="M-20 820 C 90 790, 180 850, 260 815 S 360 780, 420 795"/>
+    <path d="M-20 850 C 90 820, 180 880, 260 845 S 360 810, 420 825" opacity=".6"/>
+    <g transform="translate(375 860)"><path d="M84.0,0.0 L99.9,5.4 L98.5,17.0 L81.9,18.7 L75.7,36.4 L87.6,48.2 L81.4,58.0 L65.7,52.4 L52.4,65.7 L58.0,81.4 L48.2,87.6 L36.4,75.7 L18.7,81.9 L17.0,98.5 L5.4,99.9 L0.0,84.0 L-18.7,81.9 L-27.5,96.2 L-38.5,92.3 L-36.4,75.7 L-52.4,65.7 L-66.5,74.7 L-74.7,66.5 L-65.7,52.4 L-75.7,36.4 L-92.3,38.5 L-96.2,27.5 L-81.9,18.7 L-84.0,0.0 L-99.9,-5.4 L-98.5,-17.0 L-81.9,-18.7 L-75.7,-36.4 L-87.6,-48.2 L-81.4,-58.0 L-65.7,-52.4 L-52.4,-65.7 L-58.0,-81.4 L-48.2,-87.6 L-36.4,-75.7 L-18.7,-81.9 L-17.0,-98.5 L-5.4,-99.9 L-0.0,-84.0 L18.7,-81.9 L27.5,-96.2 L38.5,-92.3 L36.4,-75.7 L52.4,-65.7 L66.5,-74.7 L74.7,-66.5 L65.7,-52.4 L75.7,-36.4 L92.3,-38.5 L96.2,-27.5 L81.9,-18.7Z" transform="scale(.7)"/><circle r="42"/></g>
+  </g>
+  <g class="accent" fill="none" stroke-width="1.5"><path d="M-20 835 C 90 805, 180 865, 260 830 S 360 795, 420 810"/></g>
+</svg><div class="wrap hero">
+  <div>
+    <p class="muted" style="margin-bottom:12px">ME 340 at Penn State, Spring 2026. Team of four.</p>
+    <h1 style="color:#fff">Aerodynamic body for a miniature e&#8209;Formula race car</h1>
+    <p class="lede" style="color:#c9d0d6">We replaced the stock body of a small electric race car with our own design. The new body had to make enough downforce to keep the car on a bumpy track, stay light, and compete on lap time against 63 other teams.</p>
+  </div>
+  <figure class="photo"><img src="../assets/img/efc/mk1-smoke.jpg" alt="Red prototype body on the chassis in a smoke wind tunnel, with smoke lines flowing over it" width="1600" height="898"></figure>
+</div>
+<div class="wrap stats">
+  <div class="stat"><b class="red">4.85 s</b><span>Fastest lap with Alpha-1, down from 5.97 s with the stock body</span></div>
+  <div class="stat"><b>19%</b><span>Reduction in fastest lap time compared with the stock car</span></div>
+  <div class="stat"><b>35%</b><span>Smaller frontal area: 1,726 mm² compared with 2,654 mm² for the stock body</span></div>
+  <div class="stat"><b>0.021 s</b><span>Standard deviation over 10 laps with Alpha-1, compared with 0.073 s for the tuned stock car</span></div>
+</div></header>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>The challenge</h2>
+    <p>Every team received the same Tamiya JR Lexus LBX Morizo RR, a miniature four-wheel-drive car with a double-shaft motor, a 3.5:1 gear train and two AA batteries. Only the body shell could be changed. The chassis, motor and batteries had to stay stock.</p>
+    <p>The track has bumps and hills, and a car that flies off the track is eliminated, so the body needs downforce. At the same time, extra weight and drag slow the car down, and the motor loses speed as it heats up over a long run.</p>
+  </div>
+  <div>
+    <h3>Constraints</h3>
+    <ul>
+      <li>One integrated body that mounts on the stock chassis</li>
+      <li>No changes to the chassis, motor or batteries</li>
+      <li>No more than three physical prints</li>
+      <li>Twelve weeks from start to race day</li>
+      <li>Success measured by the percent improvement in fastest lap time over the stock car</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+  <h2>Process</h2>
+  <ol class="steps">
+    <li><strong>Baseline</strong><span>Measured the stock car and timed 30 laps.</span></li>
+    <li><strong>Versions 1, 2 and 3</strong><span>Modeled three designs in SolidWorks and compared them with CFD.</span></li>
+    <li><strong>Alpha-1</strong><span>Printed, tested in the wind tunnel and raced on the track.</span></li>
+    <li><strong>Alpha-2 (final)</strong><span>Partly covered the front tires and lengthened the body for more downforce.</span></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>Baseline</h2>
+    <p>We measured the stock body (128.3 × 63.5 × 41.8 mm, 21.7 g) and the chassis (110.8 g with batteries). Then we ran three trials of 10 laps each. The stock car averaged <b>6.34 s</b> per lap, and its fastest lap was <b>5.97 s</b>.</p>
+    <p>During these runs, the car often lifted off the track. This told us to focus on downforce while keeping the body light.</p>
+    <p>Before changing the body, we tested the other variables one at a time: lubricant, fresh batteries and cleaning. Fresh batteries gave the most consistent laps. With the 101 lubricant we were given, the stock car reached a fastest lap of 5.09 s, which gave us a fair, tuned baseline for comparing our designs.</p>
+  </div>
+  <div>
+    <figure><img src="../assets/img/efc/baseline-side.jpg" alt="Blue stock Lexus LBX body on the chassis, side view" width="1299" height="599"><figcaption>The stock Lexus LBX body is tall, blunt and boxy.</figcaption></figure>
+    <figure class="gap"><img src="../assets/img/efc/baseline-cfd.jpg" alt="CFD velocity plot of the stock body showing a low-pressure wake behind it" width="1497" height="445"><figcaption>CFD of the stock body shows slow air at the nose and a large low-pressure area behind the car.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+  <h2>Early versions</h2>
+  <p>We modeled three versions in SolidWorks and compared them with CFD before printing anything.</p>
+  <div class="three gap">
+    <figure><img src="../assets/img/efc/concept-2.png" alt="Version 1 CAD: flat, rounded body shell that covers the wheels" width="1600" height="807"><figcaption><b>Version 1.</b> A flat shell with subtle curves that covers the wheels, shaped to limit flow separation and wake.</figcaption></figure>
+    <figure><img src="../assets/img/efc/concept-3.png" alt="Version 2 CAD on the chassis: low, wedge-nosed shell that hugs the chassis" width="1457" height="599"><figcaption><b>Version 2.</b> A low, wedge-nosed shell traced around the chassis to reduce material and frontal area.</figcaption></figure>
+    <figure><img src="../assets/img/efc/concept-1.png" alt="Version 3 CAD on the chassis: low body with a front grille and rear spoiler" width="1527" height="619"><figcaption><b>Version 3.</b> An angled front grille, a smooth midsection and a rear spoiler for downforce. This version became Alpha-1.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Alpha-1, the first printed prototype</h2>
+  <div class="two">
+    <div>
+      <p>Alpha-1 combined a much lower profile, a pointed nose with a grille, and a rear spoiler. It reduced the frontal area by about 35%. In SolidWorks Flow Simulation at 3.4 m/s, the flow stayed attached along most of the body and separated near the spoiler.</p>
+      <p>We tested Alpha-1 in a 6-inch open-circuit wind tunnel from 2.1 to 8.1 m/s, using a force balance to measure lift and drag. We also ran smoke flow visualization at 150, 200 and 250 mph, which corresponds to Reynolds numbers of about 670,000 to 1,100,000.</p>
+      <p>Compared with the stock body, the flow over Alpha-1 separated later, the wake was narrower, and the vortices were smaller and more controlled. The stock body's sharp roof and blunt rear shed large, chaotic vortices.</p>
+    </div>
+    <figure><img src="../assets/img/efc/wind-tunnel-balance.jpg" alt="Red prototype mounted on a force balance inside a clear wind tunnel test section" width="1600" height="1592"><figcaption>Alpha-1 mounted on the lift and drag balance in the wind tunnel.</figcaption></figure>
+  </div>
+  <div class="two gap">
+    <figure><img src="../assets/img/efc/baseline-smoke.jpg" alt="Smoke flow over the blue stock body at 150 mph" width="1043" height="749"><figcaption>Stock body with smoke at 150 mph. The flow separates early off the roof and leaves a wide wake.</figcaption></figure>
+    <figure><img src="../assets/img/efc/mk1-smoke-150.jpg" alt="Smoke flow over the red Alpha-1 body at 150 mph" width="1432" height="823"><figcaption>Alpha-1 with smoke at 150 mph. The flow follows the body and leaves at the spoiler.</figcaption></figure>
+  </div>
+  <figure class="gap"><img src="../assets/img/efc/mk1-cfd-velocity.jpg" alt="CFD velocity cut plot of Alpha-1 showing the wake region behind the car" width="1600" height="388"><figcaption>Alpha-1 CFD velocity plot. The remaining wake behind the car became the target for the next design.</figcaption></figure>
+</div></section>
+
+<section class="band dark"><div class="wrap two">
+  <div>
+    <h2 style="color:#fff">Track results</h2>
+    <p>Over 10 consecutive laps, Alpha-1 ran a fastest lap of <b>4.85 s</b> and averaged <b>4.90 s</b> per lap. Its lap times were also very consistent, with a standard deviation of 0.021 s compared with 0.073 s for the tuned stock car.</p>
+    <p class="muted">Alpha-1 measured a higher drag coefficient than the stock body. It was still faster on the track because its frontal area was much smaller and the flow stayed attached longer.</p>
+  </div>
+  <div>
+    <h3>Fastest lap (s)</h3>
+    <div class="bars">
+      <div class="bar"><span>Stock body</span><i style="width:99.5%"></i><em>5.97</em></div>
+      <div class="bar"><span>Stock body, tuned</span><i style="width:84.8%"></i><em>5.09</em></div>
+      <div class="bar"><span>Alpha-1</span><i class="red" style="width:80.8%"></i><em>4.85</em></div>
+      <div class="bar"><span>Alpha-2, no lubricant</span><i style="width:84.8%"></i><em>5.09</em></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Alpha-2, the final design</h2>
+  <div class="two">
+    <div>
+      <p>For Alpha-2, we targeted the two problems that testing had revealed. First, we partly enclosed the exposed front tires because they caused early flow separation. Second, we lengthened and tapered the body to shrink the wake. We also made the spoiler sturdier.</p>
+      <p>Our design goal was a smooth, low profile with an extended body to keep the airflow attached longer, plus a grille and spoiler to add downforce and stability.</p>
+      <p>In the wind tunnel, Alpha-2 produced measurable downforce, with a lift coefficient of about -0.27 between 5.7 and 8 m/s. The stock body and Alpha-1 both measured close to zero. Alpha-2's drag coefficients were also lower than Alpha-1's. This extra downforce helps keep the car on the track over bumps and hills.</p>
+    </div>
+    <figure><img src="../assets/img/efc/final-cad.png" alt="SolidWorks render of the final body on the chassis, with covered front tires and a rear wing" width="1321" height="558"><figcaption>The final design in SolidWorks, assembled on the stock chassis.</figcaption></figure>
+  </div>
+  <div class="three gap">
+    <figure><img src="../assets/img/efc/final-side.jpg" alt="Black 3D-printed final body on the chassis, side view" width="1149" height="317"><figcaption>Side view of the printed final body.</figcaption></figure>
+    <figure><img src="../assets/img/efc/final-front.jpg" alt="Black 3D-printed final body, front view showing the grille and tire covers" width="864" height="421"><figcaption>Front view showing the grille and tire covers.</figcaption></figure>
+    <figure><img src="../assets/img/efc/final-cfd.jpg" alt="CFD streamlines around the final design" width="1561" height="435"><figcaption>CFD streamlines. The flow separates at the spoiler, and the wake is smaller than the stock body's.</figcaption></figure>
+  </div>
+  <div class="two gap">
+    <figure><img src="../assets/img/efc/cl-compare.png" alt="Plot of lift coefficient versus flow velocity for the stock body, Alpha-1 and Alpha-2" width="1426" height="791"><figcaption>Measured lift coefficient. Alpha-2 (green) produces the most downforce. In this chart, Baseline is the stock body, 1st Design is Alpha-1 and 2nd Design is Alpha-2.</figcaption></figure>
+    <figure><img src="../assets/img/efc/cd-compare.png" alt="Plot of drag coefficient versus flow velocity for the stock body, Alpha-1 and Alpha-2" width="1434" height="797"><figcaption>Measured drag coefficient from 2.1 to 8.1 m/s.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band panel"><div class="wrap">
+  <h2>Final specifications</h2>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th class="n">Stock body</th><th class="n">Final design</th></tr></thead>
+    <tbody>
+      <tr><td>Body size, L × W × H (mm)</td><td class="n">128.3 × 63.5 × 41.8</td><td class="n">134.5 × 73.2 × 23.5</td></tr>
+      <tr><td>Frontal area (mm²)</td><td class="n">2,654</td><td class="n">1,726</td></tr>
+      <tr><td>Body mass (g)</td><td class="n">21.7</td><td class="n">24.1</td></tr>
+      <tr><td>Fastest lap (s)</td><td class="n">5.97</td><td class="n">5.09 (no lubricant)</td></tr>
+      <tr><td>Average lap (s)</td><td class="n">6.34</td><td class="n">5.21 (no lubricant)</td></tr>
+      <tr><td>Average speed on the 20 m track (m/s)</td><td class="n">3.15</td><td class="n">3.84</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>What I learned</h2>
+    <p>Simulation, wind tunnel testing and track testing each showed us something different. Alpha-1 had a higher drag coefficient but was faster on the track. Alpha-2 made the most downforce but was not our fastest car on the track. Testing one variable at a time, and checking the CFD results against the real wind tunnel, taught me to trust measurements over assumptions.</p>
+  </div>
+  <div>
+    <h3>Tools</h3>
+    <ul class="tags"><li>SolidWorks</li><li>SolidWorks Flow Simulation</li><li>Open-circuit wind tunnel and force balance</li><li>Smoke flow visualization</li><li>FDM 3D printing</li><li>Excel</li></ul>
+    <p class="muted gap" style="font-size:15px">Team members: Kevin Beers, Ethan Chicko, Conner Rowland and Anthony Chan. Course: ME 340, Mechanical Engineering Design Methodology, taught by Prof. Tak Sing Wong.</p>
+  </div>
+</div></section>
+
+<footer class="band dark"><div class="wrap">
+  <a href="../#projects" style="color:#fff">Back to all projects</a>
+  <span>© 2026 Anthony Chan</span>
+</div></footer>
+</body>
+</html>
